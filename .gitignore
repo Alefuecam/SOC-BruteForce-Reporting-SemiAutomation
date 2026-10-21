@@ -1,0 +1,39 @@
+# Java compiled files
+*.class
+
+# Portable Java installation
+portable-java/
+
+# Java dependencies
+lib/*.jar
+
+# Python cache
+__pycache__/
+*.pyc
+.venv/
+
+# Credentials and environment files
+.env
+.env.*
+!.env.example
+
+# Sensitive data and generated reports
+*.csv
+*.xlsx
+*.xls
+*.docx
+*.pdf
+*.png
+*.jpg
+*.jpeg
+
+# Logs
+*.log
+
+# Selenium/browser session data
+chrome-profile/
+user-data-dir/
+
+# Windows temporary files
+Thumbs.db
+desktop.ini

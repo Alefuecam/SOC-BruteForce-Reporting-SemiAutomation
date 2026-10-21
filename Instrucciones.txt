@@ -1,0 +1,48 @@
+
+To do list: limpieza de exceles después de agregarDB, ya usando ordenarCarpetas.bat
+Corrección de reporte automatico de Word del intern, ya (cerrar y guardar Word antes)
+Que después del código de creación del Word queden los {{}} para las imágenes de plotly, ya
+Organizar carpetas para juntar los dos procesos, primer reporte y segundo
+que ordenarCarpetas.bat igual se lleve inventario usado
+Descarga de archivos diarios automática
+
+Proceso:
+Diario: Ingresar a Falcon. Colocarse en Infraestructura Crítica. Descargar archivos diarios
+Guardar estos tres archivos dentro del Folder CodigosJava, verificar nombre (que no tenga el (1) al final)
+Ejecutar MultiprocesoFechaDiaSemana.bat, esto guarda de forma automática en un folder Mes-dd-dd tres archivos csv con la fecha y dia de semana agregada, dentro de un folder (Lunes,Martes...)
+
+Lunes: Repetir proceso diario.
+Después de correr MultiprocesoFechaDiaSemana.bat, ya se debe tener las Carpetas Lunes a Domingo dentro del folder a la fecha correspondiente al plazo por ejemplo Junio-01-07 
+Ejecutar JuntarArtefactosDiarios.py que deja los csv en 3 csv para cada ID (4625,4776,4740), al mismo nivel que el código (padre CodigosJava)
+Descargar inventario de host management (de Falcon) con los siguientes campos: (redacted for confidentiality)
+Cambiar nombre a inventario_completo.csv y dejarlo con codigosJava como parent folder
+Eejecutar  localidades_BruteForceFechaDiaSemanaV2.py, lo cual enriquece los artefactos con más atributos tomados del inventario y los csv de localidades, deja los csv al mismo nivel
+Eejecutar AgregarMariaBD.bat, lo cual agrega eventID y sube los tres csv a la tabla FuerzaBrutaEventosDiarios en phpmyadmin.
+Ejecutar ordenarCarpetas.bat para meter los 6 csv a la carpeta del plazo correspondiente.
+
+Ahora para crear reporte, ejecutar falcon_screenshots_v2.py lo cual saca capturas necesarias y descarga artefacto semanal. Descargar inventario y no alterar nombre colocandolo al mismo nivel que el script generar_tablas.py. Después corres generar_tablas.py con los tres artefactos dentro de una carpeta Excel, pero el inventario al mismo nivel de generar_tablas.py
+Antes de ejecutar el generarReporteWordPrimeroV2.py verifica que los archivos de Excel tengan nombre correcto, al momento de escribir esto el nombre correcto es: ID 4625 (Intento de Inicio de Sesion Fallido).xlsx
+Notese que sin Total o (1) al final
+
+Después ejecutar generarReporteWordPrimeroV2.py donde se usaran capturas del folder capturas y exceles del folder Exceles y dentro de entregables se dejan artefactos a entregar y Reporte Word.
+Ejecutar crearGraficasPlotlyV2.py lo cual genera las imágenes que se van a usar en el reporte. 
+Finalmente ejecutar crearReporte.py lo cual va a insertar las imágenes de plotly al reporte
+
+Con esto el reporte queda listo dentro de la carpeta Entregables.
+Después de este proceso al analista le faltarían los siguientes puntos:
+Resaltar con negritas las cuentas reincidentes (toma como referencia el reporte de la semana pasada)
+Verificar los casos en Falcon de las IP que aparecen sin Agente
+En parte de conclusiones dejar en 9 (petición explicita de redacted)
+Completar análisis de graficas.
+Añadir información de Identity Protection de failed authetication (grafica con cuentas más eventos) 
+Analizar colocando evidencia del método de verificación de un par, kerberos o ntlm
+
+Para analisis futuro cree un archivo llamado tendenciasDiariasRegresion.py donde hay analisis polinomial, de Savitsky-Golay y media movil. El cual genera graficas de tendencia sobre los ataques a traves de los dias de la semana, esto sera util para comprar los eventos de la semanal con el comportamiento normal. 
+
+Igual hay otro codigo llamado crearMapa.py donde se regresa un mapa de calor indicando las zonas con mas ataques. 
+
+That ends instrucciones.txt just a couple of things, the java files are run by the .bat files:
+MultiprocesoFechaDiaSemana.bat : tis runs MultiProcesoAgregarFechaDiaSemana.java that is three instances or processes of AgregarFechaDiaSemana.java
+AgregarMariaBD.bat : this runs AgregarBD.java
+ordenarCarpetas.bat : this runs ordenarCarpetas.java
+
